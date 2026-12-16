@@ -40,19 +40,19 @@
   function drawChart(canvas, rows) {
     if (!canvas) return;
     const top = rows.slice(0, 8); if (!top.length) return;
-    const dpr = window.devicePixelRatio || 1, W = canvas.clientWidth || 720, H = 240;
+    const dpr = window.devicePixelRatio || 1, W = canvas.clientWidth || 720, H = 280;
     canvas.width = W * dpr; canvas.height = H * dpr; canvas.style.height = H + 'px';
     const ctx = canvas.getContext('2d'); ctx.scale(dpr, dpr);
     const max = Math.max(...top.map(r => r.impressions), 1), bw = (W - 40) / top.length;
     ctx.fillStyle = '#8ea2c9'; ctx.font = '11px system-ui';
     top.forEach((r, i) => {
-      const h = (H - 60) * r.impressions / max, x = 20 + i * bw;
-      ctx.fillStyle = '#2f6bff'; ctx.fillRect(x + 4, H - 40 - h, bw - 10, h);
+      const h = (H - 110) * r.impressions / max, x = 20 + i * bw;
+      ctx.fillStyle = '#2f6bff'; ctx.fillRect(x + 4, H - 90 - h, bw - 10, h);
       ctx.fillStyle = '#22c3aa';
-      const ch = (H - 60) * r.clicks / max; ctx.fillRect(x + 4, H - 40 - ch, bw - 10, ch);
+      const ch = (H - 110) * r.clicks / max; ctx.fillRect(x + 4, H - 90 - ch, bw - 10, ch);
       ctx.fillStyle = '#c7d2e8';
-      ctx.save(); ctx.translate(x + bw / 2, H - 32); ctx.rotate(-0.5); ctx.textAlign = 'right';
-      ctx.fillText(String(r.label).slice(0, 22), 0, 0); ctx.restore();
+      ctx.save(); ctx.translate(x + bw / 2, H - 82); ctx.rotate(-0.6); ctx.textAlign = 'right';
+      const lab = String(r.label); ctx.fillText(lab.length > 26 ? lab.slice(0, 25) + '…' : lab, 0, 0); ctx.restore();
     });
     ctx.fillStyle = '#8ea2c9'; ctx.fillText('Impressions (blue) with clicks (teal), top 8 by impressions', 20, 16);
   }
@@ -83,7 +83,7 @@
     root.innerHTML =
       (isDemo ? '<p class="demo-banner"><strong>Demo data</strong> — synthetic example rows so you can see the report. Upload your own export for real results.</p>' : '') +
       '<div class="stat-grid">' +
-      [['Rows analysed', fmt(s.rows)], ['Clicks', fmt(s.clicks)], ['Impressions', fmt(s.impressions)],
+      [['Rows analyzed', fmt(s.rows)], ['Clicks', fmt(s.clicks)], ['Impressions', fmt(s.impressions)],
        ['Overall CTR', pct(s.ctr)], ['Weighted avg position', pos(s.weightedPosition)], ['Opportunities shown', fmt(rows.length)]]
         .map(([k, v]) => '<div class="stat"><span>' + k + '</span><strong>' + v + '</strong></div>').join('') + '</div>' +
       '<canvas class="chart" aria-label="Bar chart of top rows by impressions and clicks"></canvas>' +

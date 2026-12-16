@@ -196,18 +196,25 @@
     const checks = []; const kw = keyword.trim().toLowerCase();
     const words = content.trim() ? content.trim().split(/\s+/).length : 0;
     const add = (name, status, detail) => checks.push({ name, status, detail });
+    const kwWords = kw.split(/[^a-z0-9]+/).filter(w => w.length > 2);
+    const kwMatch = text => { const t = String(text).toLowerCase();
+      if (kw && t.includes(kw)) return 'exact';
+      if (!kwWords.length) return 'none';
+      const hit = kwWords.filter(w => t.includes(w)).length;
+      return hit / kwWords.length >= 0.6 ? 'partial' : 'none'; };
     add('Target keyword set', kw ? 'pass' : 'fail', kw ? `"${keyword}"` : 'Add one primary keyword per page.');
     add('Title length', title.length >= 30 && title.length <= 60 ? 'pass' : title ? 'warn' : 'fail',
       `${title.length} characters. Aim roughly 30–60 so it is less likely to be truncated; Google may rewrite titles.`);
-    add('Keyword in title', kw && title.toLowerCase().includes(kw) ? 'pass' : 'warn',
-      'Use it naturally, ideally early. Exact match is not required.');
+    add('Keyword in title', kwMatch(title) !== 'none' ? 'pass' : 'warn',
+      kwMatch(title) === 'partial' ? 'Most keyword words appear in the title — that counts; exact match is not required.'
+        : 'Use it naturally, ideally early. Exact match is not required.');
     add('Meta description length', meta.length >= 120 && meta.length <= 160 ? 'pass' : meta ? 'warn' : 'fail',
       `${meta.length} characters. Aim roughly 120–160 with a specific benefit and call to action.`);
-    add('Keyword in meta', kw && meta.toLowerCase().includes(kw) ? 'pass' : 'warn', 'Helps relevance signalling; write for the click, not stuffing.');
+    add('Keyword in meta', kwMatch(meta) !== 'none' ? 'pass' : 'warn', 'Helps relevance signaling; write for the click, not stuffing.');
     const hs = headings.split('\n').map(s => s.trim()).filter(Boolean);
     add('Headings present', hs.length >= 3 ? 'pass' : hs.length ? 'warn' : 'fail',
       `${hs.length} heading(s) supplied. Use one H1 and descriptive H2/H3s that mirror subtopics.`);
-    add('Keyword in a heading', kw && hs.some(h => h.toLowerCase().includes(kw)) ? 'pass' : 'warn', 'At least one heading should reflect the main topic naturally.');
+    add('Keyword in a heading', hs.some(h => kwMatch(h) !== 'none') ? 'pass' : 'warn', 'At least one heading should reflect the main topic naturally.');
     add('Content depth', words >= 800 ? 'pass' : words >= 300 ? 'warn' : 'fail',
       `${words} words supplied. Depth should match intent — there is no magic word count.`);
     const kwCount = kw && content ? (content.toLowerCase().split(kw).length - 1) : 0;

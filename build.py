@@ -41,7 +41,7 @@ def page(path, title, desc, body, depth=0, schema=None, crumb=None, noindex=Fals
 <nav class="nav-links" aria-label="Main">{nav}</nav></div></header>
 <main id="main" class="wrap">{crumbs}{body}</main>
 <footer class="site"><div class="wrap"><nav aria-label="Footer">{foot}</nav>
-<p>SearchMetricly analyses Google Search Console exports locally in your browser. Your uploaded data is not sent to our servers — this site has no analysis backend.</p>
+<p>SearchMetricly analyzes Google Search Console exports locally in your browser. Your uploaded data is not sent to our servers — this site has no analysis backend.</p>
 <p>© <span data-year>2026</span> SearchMetricly. Not affiliated with Google. Search Console is a trademark of Google LLC.</p></div></footer>
 <script src="{rel(depth,'assets/config.js')}"></script>
 <script src="{rel(depth,'assets/core.js')}"></script>
@@ -56,7 +56,7 @@ APP = {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Sea
  "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
  "description":"Free local-first analysis of Google Search Console CSV exports: striking-distance keywords, low-CTR pages and keyword opportunities."}
 TOOLS = [
- ('seo-analyzer.html','Search Console CSV Analyzer','Free Google Search Console data analyzer: upload your Performance CSV export to find SEO quick wins — clicks, impressions, CTR and weighted average position, analysed locally in your browser.','analyzer'),
+ ('seo-analyzer.html','Search Console CSV Analyzer','Free Google Search Console data analyzer: upload your Performance CSV export to find SEO quick wins — clicks, impressions, CTR and weighted average position, analyzed locally in your browser.','analyzer'),
  ('striking-distance-analyzer.html','Striking Distance Keyword Finder','Free striking distance keyword finder: find page-two keywords ranking in positions 4–20 with real impressions, ranked by estimated extra clicks. No sign-up, nothing uploaded.','striking'),
  ('low-ctr-analyzer.html','Low CTR Finder for Search Console','Free low CTR finder: spot high-impression, low-click pages and zero-click queries in your Search Console export, ranked by estimated missed clicks.','lowctr'),
  ('keyword-opportunities.html','Keyword Opportunity Finder','Do keyword research with Google Search Console: score every query by demand, position headroom and CTR headroom to find your best SEO opportunities. No invented search volumes.','opportunities'),
@@ -66,7 +66,8 @@ def tool_section(tool, heading):
 <div class="dropzone"><p><strong>Drop your Search Console CSV here</strong>, or choose a file.</p>
 <p class="note">Export from Search Console → Performance → Export → CSV (Queries or Pages). Max 25 MB / 200,000 rows. Processing happens entirely in your browser; nothing is uploaded.</p>
 <label for="file-{tool}">Choose CSV file</label><input id="file-{tool}" type="file" accept=".csv,text/csv">
-<button type="button" class="btn btn-ghost demo-btn">Try with clearly-labelled demo data</button></div>
+<button type="button" class="btn btn-ghost demo-btn">Try with clearly-labeled demo data</button>
+<p class="note">No file yet? <a href="sample-gsc-export.csv" download>Download a sample Search Console CSV</a> (demo data) and drop it in to test.</p></div>
 <p class="tool-error" role="alert"></p><div class="tool-output" aria-live="polite"></div></section>"""
 
 pages = []
@@ -75,10 +76,10 @@ cards = ''.join(f'<article class="card"><h3><a href="{h}">{t}</a></h3><p>{d}</p>
 cards += """<article class="card"><h3><a href="content-optimization.html">Content Optimization Assistant</a></h3>
 <p>Check a page's title, meta description, headings, keyword use and internal links against a transparent checklist.</p></article>"""
 pages.append(page('index.html','SearchMetricly — Free Search Console CSV Analyzer & SEO Tools',
- 'Free Search Console CSV analyzer: find striking-distance keywords, low-CTR and zero-click queries, and keyword quick wins from your Google Search Console export. Private, no sign-up, analysed locally.',
+ 'Free Search Console CSV analyzer: find striking-distance keywords, low-CTR and zero-click queries, and keyword quick wins from your Google Search Console export. Private, no sign-up, analyzed locally.',
  f"""<div class="hero"><p class="eyebrow">Free · Private · No sign-up</p>
 <h1>Free Search Console CSV analyzer — turn GSC data into SEO quick wins</h1>
-<p class="lede">SearchMetricly analyses the CSV exports you already have from Google Search Console and shows you exactly where the opportunities are: keywords within striking distance of page one, pages earning impressions but not clicks, and queries worth expanding. Everything runs locally in your browser — your search data never leaves your device.</p>
+<p class="lede">SearchMetricly analyzes the CSV exports you already have from Google Search Console and shows you exactly where the opportunities are: keywords within striking distance of page one, pages earning impressions but not clicks, and queries worth expanding. Everything runs locally in your browser — your search data never leaves your device.</p>
 <div class="cta-row"><a class="btn" href="seo-analyzer.html">Analyze Your Website</a>
 <a class="btn btn-ghost" href="seo-analyzer.html">Upload GSC Data</a>
 <a class="btn btn-ghost" href="tools.html">Explore Free Tools</a></div></div>
@@ -150,11 +151,13 @@ pages.append(page('pricing.html','Pricing — SearchMetricly',
  'SearchMetricly core SEO tools are free with no account. Premium features such as saved projects and historical comparisons are planned, not yet sold.',
  """<h1>Pricing</h1><p class="lede">The core product is free. We would rather earn returning users than lock basic insight behind a paywall.</p>
 <div class="grid">
-<article class="card"><h3>Free — $0</h3><p>All five tools, unlimited local analyses, CSV exports, no account, no data upload.</p>
-<p><a class="btn" href="seo-analyzer.html">Start analysing</a></p></article>
+<article class="card"><h3>Free — $0</h3><p>All five tools, unlimited local analyzes, CSV exports, no account, no data upload.</p>
+<p><a class="btn" href="seo-analyzer.html">Start analyzing</a></p></article>
 <article class="card"><h3>Premium — planned</h3><p>Under consideration: saved projects, historical period comparisons, scheduled reports and agency-ready exports. Nothing is for sale yet, and no price is being quoted until these features exist and are tested.</p></article>
 <article class="card"><h3>Advertising</h3><p>To keep the tools free, this site may show advertising in clearly separated placements once approved by an ad network. Ads will never be disguised as navigation or results.</p></article></div>
-<p class="note">If premium launches, free features will remain genuinely usable — we won't cripple them to force upgrades.</p>""",
+<p class="note">If premium launches, free features will remain genuinely usable — we won't cripple them to force upgrades.</p>
+<section class="prose"><h2>Premium waitlist</h2><p>Want saved projects or historical comparisons? Tell us what you'd use and we'll notify you if premium launches. No spam, no account needed today.</p>
+<p><a class="btn" href="contact.html">Join the premium waitlist</a></p></section>""",
  crumb=[('Pricing',None)]))
 
 FAQS = [
@@ -163,7 +166,7 @@ FAQS = [
  ("Which Search Console export should I use?","Queries for keyword tools, Pages for page-level and low-CTR review. Use 28 days or more for stable data."),
  ("Do you provide keyword search volumes?","No. We have no legitimate volume source connected, so we use your own impressions as the demand signal rather than inventing volumes."),
  ("What is a striking-distance keyword?","Here: average position 4–20 with at least 50 impressions — visible already, close enough that improvement can win meaningful clicks."),
- ("Will fixing low CTR guarantee more clicks?","No. CTR depends on intent, SERP features and brand. Our baseline only helps you prioritise which titles and descriptions to review."),
+ ("Will fixing low CTR guarantee more clicks?","No. CTR depends on intent, SERP features and brand. Our baseline only helps you prioritize which titles and descriptions to review."),
  ("Can I export results?","Yes — every tool offers a CSV export of its full result table."),
 ]
 pages.append(page('faq.html','FAQ — SearchMetricly','Answers about SearchMetricly pricing, privacy, supported Search Console exports and how its SEO calculations work.',
@@ -187,7 +190,7 @@ pages.append(page('contact.html','Contact SearchMetricly','Contact SearchMetricl
 LEGAL = {
  'privacy-policy.html': ('Privacy Policy','How SearchMetricly handles data: local-first CSV analysis, no accounts, and what analytics or advertising may collect if enabled.',
   """<h1>Privacy Policy</h1><div class="prose"><p><em>Last updated: 17 December 2026.</em></p>
-<h2>Uploaded Search Console data</h2><p>CSV files you analyse are processed entirely in your browser. They are not transmitted to, stored by, or accessible to SearchMetricly. Closing the tab discards them.</p>
+<h2>Uploaded Search Console data</h2><p>CSV files you analyze are processed entirely in your browser. They are not transmitted to, stored by, or accessible to SearchMetricly. Closing the tab discards them.</p>
 <h2>Accounts and personal data</h2><p>SearchMetricly has no user accounts and does not ask for personal data to use the tools. If you email us, we use your message only to reply.</p>
 <h2>Analytics and advertising</h2><p>If the site owner enables Google Analytics or Google AdSense, those services may set cookies and collect usage data under Google's own policies. They are disabled until configured with the owner's real account IDs. See our <a href="cookie-policy.html">Cookie Policy</a>.</p>
 <h2>Your rights</h2><p>Depending on your region you may have rights to access, correct or delete personal data held about you. Since tool data never reaches us, requests normally concern only email correspondence — contact us via the <a href="contact.html">contact page</a>.</p></div>"""),
@@ -212,7 +215,7 @@ for path,(t,d,body) in LEGAL.items():
 pages.append(page('operations.html','SearchMetricly Operations Center',
  'Owner dashboard: integration status, automation schedules and daily report template. Unconnected data sources are shown as unavailable, never invented.',
  """<h1>SearchMetricly Operations Center</h1>
-<p class="lede">Owner view. Anything not connected is labelled <strong>Data unavailable</strong> — this dashboard never displays invented traffic, revenue or rankings.</p>
+<p class="lede">Owner view. Anything not connected is labeled <strong>Data unavailable</strong> — this dashboard never displays invented traffic, revenue or rankings.</p>
 <div class="grid">
 <article class="card"><h3>Website health</h3><p>Checked by the scheduled health-check workflow once deployed (see docs/OPERATIONS.md). Status before deployment: <strong>Data unavailable</strong>.</p></article>
 <article class="card"><h3>Search Console</h3><p>Not connected. Verify the domain and submit the sitemap after deployment — instructions in docs/LAUNCH.md. Status: <strong>Data unavailable</strong>.</p></article>
@@ -233,7 +236,7 @@ Date:
 # BLOG
 ARTICLES = [
  ('export-search-console-data.html','How to Export Google Search Console Data (Queries & Pages)',
-  'Step-by-step: export Queries and Pages CSVs from Search Console Performance, choose a sensible date range, and analyse them free with SearchMetricly.',
+  'Step-by-step: export Queries and Pages CSVs from Search Console Performance, choose a sensible date range, and analyze them free with SearchMetricly.',
   """<p>Google Search Console's Performance report is the most honest SEO data most sites have: the actual queries and pages earning impressions and clicks. Exporting it takes a minute.</p>
 <h2>Step by step</h2><ol>
 <li>Open Search Console and select your property.</li>
@@ -244,7 +247,7 @@ ARTICLES = [
 <h2>Caveats worth knowing</h2><p>Search Console anonymises some queries, so exported totals can be lower than the chart totals. Average position is an impression-weighted average across results, not a single rank. Treat exports as directional evidence, and compare like-for-like periods.</p>
 <p>Ready? Run your file through the free <a href="../seo-analyzer.html">Search Console Analyzer</a> — it never leaves your browser.</p>"""),
  ('striking-distance-keywords.html','Striking Distance Keywords: Find Page-One Opportunities in Your Own Data',
-  'What striking-distance keywords are, how to find them in a Search Console export, and how to prioritise the pages most likely to win clicks.',
+  'What striking-distance keywords are, how to find them in a Search Console export, and how to prioritize the pages most likely to win clicks.',
   """<p>A striking-distance keyword already ranks close to where clicks concentrate — commonly positions 4 to 20 — and already earns impressions. Improving the matching page is usually faster than creating new content for a query you don't rank for at all.</p>
 <h2>How to find them</h2><p>Export your Queries table (see <a href="export-search-console-data.html">our export guide</a>) and run it through the <a href="../striking-distance-analyzer.html">Striking Distance Analyzer</a>. We require at least 50 impressions so you are not chasing noise, and rank results by estimated potential clicks from a three-position gain.</p>
 <h2>What to do with the list</h2><ul>
@@ -273,7 +276,7 @@ pages.append(page('blog/index.html','SEO Blog — SearchMetricly',
  depth=1, crumb=[('Blog',None)]))
 for path,title,desc,body in ARTICLES:
     pages.append(page('blog/'+path, title+' | SearchMetricly', desc,
-      f'<article class="prose"><h1>{title}</h1>{body}</article><div class="ad-slot">Advertisement space — shown only if an approved ad network is configured; never disguised as content.</div>',
+      f'<article class="prose"><h1>{title}</h1>{body}</article>',
       depth=1, crumb=[('Blog','blog/index.html'),(title,None)],
       schema=[{"@context":"https://schema.org","@type":"Article","headline":title,"description":desc,
                "author":{"@type":"Organization","name":"SearchMetricly"}}]))
