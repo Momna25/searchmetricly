@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 Disallow: /operations.html
-Sitemap: https://searchmetricly.example/sitemap.xml
+Sitemap: https://searchmetricly.momibutt370.workers.dev/sitemap.xml
