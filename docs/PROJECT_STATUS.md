@@ -34,8 +34,8 @@ no fabricated metrics, demo data clearly labelled, no storage of uploads.
 - [x] 8 Monetization prep — ADSENSE_READINESS.md; ad slot reserved in articles;
       no publisher ID invented; premium/affiliate plan in MARKETING.md
 - [x] 9 Testing — unit tests, link/SEO validation, local server smoke test (see README)
-- [ ] 10 Public launch — BLOCKED on human: hosting account + domain (LAUNCH.md)
-- [ ] 11 Ongoing management — begins after launch; daily report format in operations.html
+- [x] 10 Public launch — LIVE 2026-12-17 at https://searchmetricly.momibutt370.workers.dev (Cloudflare Workers static assets, GitHub Momna25/searchmetricly auto-deploy). All 16 health-check URLs returned 200.
+- [~] 11 Ongoing management — live; next: GSC verification + sitemap, GA4, workflow files (GitHub App lacks workflows permission), custom domain decision, content cadence
 
 ## Known issues / limits
 - Canonical/sitemap URLs use placeholder domain until `build.py --site-url` is re-run.
