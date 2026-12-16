@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /operations.html
+Sitemap: https://searchmetricly.example/sitemap.xml
