@@ -56,10 +56,10 @@ APP = {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Sea
  "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
  "description":"Free local-first analysis of Google Search Console CSV exports: striking-distance keywords, low-CTR pages and keyword opportunities."}
 TOOLS = [
- ('seo-analyzer.html','Google Search Console Analyzer','Upload a Search Console CSV export and see clicks, impressions, CTR and weighted average position — analysed locally in your browser.','analyzer'),
- ('striking-distance-analyzer.html','Striking Distance Analyzer','Find keywords ranking in positions 4–20 with real impressions, ranked by estimated click potential.','striking'),
- ('low-ctr-analyzer.html','Low CTR Analyzer','Find pages and queries whose CTR sits well below a transparent position baseline, ranked by missed clicks.','lowctr'),
- ('keyword-opportunities.html','Keyword Opportunity Finder','Score every query in your export by demand, position headroom and CTR headroom. No invented search volumes.','opportunities'),
+ ('seo-analyzer.html','Search Console CSV Analyzer','Free Google Search Console data analyzer: upload your Performance CSV export to find SEO quick wins — clicks, impressions, CTR and weighted average position, analysed locally in your browser.','analyzer'),
+ ('striking-distance-analyzer.html','Striking Distance Keyword Finder','Free striking distance keyword finder: find page-two keywords ranking in positions 4–20 with real impressions, ranked by estimated extra clicks. No sign-up, nothing uploaded.','striking'),
+ ('low-ctr-analyzer.html','Low CTR Finder for Search Console','Free low CTR finder: spot high-impression, low-click pages and zero-click queries in your Search Console export, ranked by estimated missed clicks.','lowctr'),
+ ('keyword-opportunities.html','Keyword Opportunity Finder','Do keyword research with Google Search Console: score every query by demand, position headroom and CTR headroom to find your best SEO opportunities. No invented search volumes.','opportunities'),
 ]
 def tool_section(tool, heading):
     return f"""<section data-tool="{tool}"><h2>{heading}</h2>
@@ -74,10 +74,10 @@ pages = []
 cards = ''.join(f'<article class="card"><h3><a href="{h}">{t}</a></h3><p>{d}</p></article>' for h,t,d,_ in TOOLS)
 cards += """<article class="card"><h3><a href="content-optimization.html">Content Optimization Assistant</a></h3>
 <p>Check a page's title, meta description, headings, keyword use and internal links against a transparent checklist.</p></article>"""
-pages.append(page('index.html','SearchMetricly — Free Google Search Console Analyzer & SEO Tools',
- 'Upload your Google Search Console CSV export and find striking-distance keywords, low-CTR pages and keyword opportunities. Free, private, analysed locally in your browser.',
+pages.append(page('index.html','SearchMetricly — Free Search Console CSV Analyzer & SEO Tools',
+ 'Free Search Console CSV analyzer: find striking-distance keywords, low-CTR and zero-click queries, and keyword quick wins from your Google Search Console export. Private, no sign-up, analysed locally.',
  f"""<div class="hero"><p class="eyebrow">Free · Private · No sign-up</p>
-<h1>Turn Search Console data into SEO actions</h1>
+<h1>Free Search Console CSV analyzer — turn GSC data into SEO quick wins</h1>
 <p class="lede">SearchMetricly analyses the CSV exports you already have from Google Search Console and shows you exactly where the opportunities are: keywords within striking distance of page one, pages earning impressions but not clicks, and queries worth expanding. Everything runs locally in your browser — your search data never leaves your device.</p>
 <div class="cta-row"><a class="btn" href="seo-analyzer.html">Analyze Your Website</a>
 <a class="btn btn-ghost" href="seo-analyzer.html">Upload GSC Data</a>
@@ -95,9 +95,9 @@ pages.append(page('index.html','SearchMetricly — Free Google Search Console An
 <p>New to this? Read <a href="blog/export-search-console-data.html">how to export Search Console data</a>, then run the <a href="striking-distance-analyzer.html">Striking Distance Analyzer</a>.</p></section>""",
  schema=[ORG, {"@context":"https://schema.org","@type":"WebSite","name":"SearchMetricly","url":SITE+"/"}, APP]))
 
-pages.append(page('tools.html','Free SEO Tools — SearchMetricly',
- 'Five free tools for Google Search Console data: analyzer, striking distance, low CTR, keyword opportunities and content optimization. No sign-up, local-first.',
- f"""<h1>Free SEO tools</h1><p class="lede">Every tool works on your own Google Search Console CSV export, runs in your browser, and explains its calculations. No account, no upload, no invented metrics.</p>
+pages.append(page('tools.html','Free SEO Tools for Google Search Console — SearchMetricly',
+ 'Five free SEO tools for Google Search Console data: CSV analyzer, striking distance keyword finder, low CTR finder, keyword opportunities and content optimization. No sign-up, nothing uploaded.',
+ f"""<h1>Free SEO tools for Google Search Console</h1><p class="lede">Every tool works on your own Google Search Console CSV export, runs in your browser, and explains its calculations. No account, no upload, no invented metrics.</p>
 <div class="grid">{cards}</div>
 <section class="prose"><h2>Which export should I use?</h2>
 <p><strong>Queries</strong> export suits keyword tools (striking distance, opportunities). <strong>Pages</strong> export suits low-CTR and page-level review. If your export contains both query and page columns, SearchMetricly also flags queries appearing for multiple pages.</p>
