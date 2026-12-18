@@ -11,11 +11,11 @@ metadata → readability → publish → add to sitemap via build.py → share g
 | How to Export Google Search Console Data | Google Search Console | Published |
 | Striking Distance Keywords | Keyword Research | Published |
 | Low CTR Pages | On-Page SEO | Published |
+| Average Position in Search Console, Explained | Google Search Console | Published 2026-12-18 |
 
 ## Next 12 (4 weeks × 3)
 | Wk | Title (working) | Category | Internal links |
 |---|---|---|---|
-|1|Average Position in Search Console, Explained|GSC|Analyzer|
 |1|How to Read the Search Console Performance Report|GSC|Export guide|
 |1|Keyword Cannibalisation: Real Problem or Myth?|Keyword Research|Opportunities|
 |2|Title Tags That Earn the Click (Without Clickbait)|On-Page|Low CTR tool|

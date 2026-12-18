@@ -266,6 +266,30 @@ ARTICLES = [
 <li>Write meta descriptions as a honest preview with a reason to click.</li>
 <li>Avoid clickbait — mismatched expectations hurt engagement and trust.</li></ul>
 <p>Real CTR varies with SERP features, brand strength and intent, so treat the baseline as a triage tool. Change one page at a time and compare equivalent periods in Search Console.</p>"""),
+ ('average-position-search-console.html','Average Position in Search Console, Explained',
+  'What average position in Google Search Console actually measures, why it can get worse while traffic grows, and how to read it alongside impressions and CTR.',
+  """<p>Average position is the most misread number in Google Search Console. It looks like a rank tracker score — one clean number that should go down as your SEO improves. In reality it is a weighted average across every impression your site earned, and that distinction explains most of the confusing movements people see.</p>
+<h2>What the number actually is</h2>
+<p>For each search where one of your pages appeared, Google records the position of your topmost result on that results page. Average position is the average of those positions across all impressions in the period you selected. Because it is averaged over impressions, queries and pages with more impressions pull the number far more strongly than ones with only a handful.</p>
+<p>A simple example shows why this matters. Suppose one query earns 900 impressions at position 3, and another earns 100 impressions at position 30. A plain average of 3 and 30 would be 16.5, but Search Console reports about 5.7, because the high-impression query dominates. Neither query changed — the weighting did the work.</p>
+<p>That also means average position is almost never a whole number, and a position of, say, 4.2 does not mean you rank fourth for everything. It means the mix of your impressions landed there on average: some searches higher, some lower, across different countries, devices, and searchers.</p>
+<h2>Why it can get worse while things improve</h2>
+<p>The classic trap: your site starts appearing for many new queries, usually at modest positions on page two or three. Impressions and clicks grow, yet average position slips from 8 to 12 because the new, lower-position impressions dilute the average. Nothing you already ranked for got worse — you simply entered more searches.</p>
+<p>The reverse happens too. If a page loses visibility for a broad set of low-position queries, average position can improve while total traffic falls. Judged alone, the metric rewards shrinking. That is why it should never be reported on its own.</p>
+<h2>How to read it properly</h2>
+<ul>
+<li><strong>Always pair it with impressions, clicks, and CTR.</strong> Rising impressions with a slightly worse average position is often a sign of growing topical coverage, not decline.</li>
+<li><strong>Segment before you conclude.</strong> Filter by a single page or query, and separate branded from non-branded queries where you can. Averages over the whole property hide the story; averages for one page tell it.</li>
+<li><strong>Compare like-for-like periods.</strong> Use the same number of days, and be careful with seasonality, holidays, and one-off news spikes that change the query mix.</li>
+<li><strong>Ignore tiny samples.</strong> A query with three impressions can swing from position 2 to 40 on a single search. Look for patterns among rows with enough impressions to mean something.</li>
+<li><strong>Remember what it leaves out.</strong> Some queries are anonymized in the Queries table, and results vary by location and device, so no single average describes what every searcher saw.</li>
+</ul>
+<h2>Using position to find real opportunities</h2>
+<p>Position becomes genuinely useful at row level. Queries sitting roughly between positions 4 and 20 with solid impressions are often the fastest wins, because demand is already proven and a better-matched page can move into click-rich territory. Our guide to <a href="striking-distance-keywords.html">striking-distance keywords</a> explains how to prioritize that list, and the <a href="../striking-distance-analyzer.html">Striking Distance Analyzer</a> builds it from your own export.</p>
+<p>Position also gives context to click-through rate. A page at position 3 with a weak CTR suggests a title or intent problem, while the same CTR at position 9 may be unremarkable. If impressions are not turning into clicks, start with <a href="low-ctr-pages.html">how to spot low-CTR pages</a> before rewriting anything.</p>
+<h2>A practical routine</h2>
+<p>Once a month, <a href="export-search-console-data.html">export your Queries and Pages data</a> for a consistent date range and run it through the free <a href="../seo-analyzer.html">Search Console Analyzer</a>. Note total clicks and impressions first, then average position, then the individual rows that moved most. If the average slipped but impressions and clicks grew, look for new queries entering at lower positions before assuming a ranking loss. If all three fell together for the same pages, that is a real problem worth investigating.</p>
+<p>Average position is a useful compass, not a scoreboard. Read it with the metrics around it, at the level of individual pages and queries, and it stops being confusing — and starts pointing at the work most likely to earn more clicks.</p>"""),
 ]
 blog_cards = ''.join(f'<article class="card"><h3><a href="{h}">{t}</a></h3><p>{d}</p></article>' for h,t,d,_ in ARTICLES)
 pages.append(page('blog/index.html','SEO Blog — SearchMetricly',
