@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /operations
 Disallow: /operations.html
 Sitemap: https://searchmetricly.pages.dev/sitemap.xml

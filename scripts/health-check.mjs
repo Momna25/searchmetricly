@@ -31,6 +31,10 @@ if (!base) {
         if (!/<title>[^<]{10,}<\/title>/.test(text)) issues.push('missing/short title');
         if (!/name="description"/.test(text)) issues.push('missing meta description');
         if (!/rel="canonical"/.test(text)) issues.push('missing canonical');
+        // Pages 308-redirects *.html to clean URLs; a canonical pointing at
+        // the .html form sends Google a conflicting signal.
+        const canon = (text.match(/rel="canonical" href="([^"]+)"/) || [])[1] || '';
+        if (canon.endsWith('.html')) issues.push('canonical uses redirecting .html URL: ' + canon);
         if ((text.match(/<h1[\s>]/g) || []).length !== 1) issues.push('H1 count != 1');
       }
       if (issues.length) failures++;
@@ -42,6 +46,8 @@ if (!base) {
     const sm = await (await fetch(base + '/sitemap.xml')).text();
     const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
     lines.push(`Sitemap URLs listed: ${locs.length}`);
+    const redirecting = locs.filter(u => u.endsWith('.html'));
+    if (redirecting.length) { failures++; lines.push(`ISSUE: ${redirecting.length} sitemap URL(s) use redirecting .html form, e.g. ${redirecting[0]}`); }
     const robots = await (await fetch(base + '/robots.txt')).text();
     if (!robots.includes('sitemap.xml')) { failures++; lines.push('ISSUE: robots.txt does not reference the sitemap.'); }
   } catch (e) { failures++; lines.push('ISSUE: sitemap/robots check failed: ' + e.message); }

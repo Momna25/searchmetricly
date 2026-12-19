@@ -11,8 +11,14 @@ FOOT = NAV + [('faq.html','FAQ'),('privacy-policy.html','Privacy Policy'),('term
               ('cookie-policy.html','Cookie Policy'),('disclaimer.html','Disclaimer'),('operations.html','Operations Center')]
 
 def rel(depth, path): return ('../'*depth) + path
+def clean(path):
+    # Cloudflare Pages 308-redirects *.html to clean URLs, so canonical,
+    # sitemap and schema URLs must use the clean form Google will land on.
+    if path == 'index.html': return ''
+    if path.endswith('/index.html'): return path[:-len('index.html')]
+    return path[:-len('.html')] if path.endswith('.html') else path
 def page(path, title, desc, body, depth=0, schema=None, crumb=None, noindex=False):
-    canon = f"{SITE}/" + ('' if path=='index.html' else path)
+    canon = f"{SITE}/" + clean(path)
     nav = ''.join(f'<a href="{rel(depth,h)}"{" aria-current=\"page\"" if h==path else ""}>{t}</a>' for h,t in NAV)
     foot = ''.join(f'<a href="{rel(depth,h)}">{t}</a>' for h,t in FOOT)
     crumbs = ''
@@ -21,7 +27,7 @@ def page(path, title, desc, body, depth=0, schema=None, crumb=None, noindex=Fals
         crumbs = '<nav class="breadcrumbs" aria-label="Breadcrumb">' + ' › '.join(
             f'<a href="{rel(depth,h)}">{t}</a>' if h else f'<span aria-current="page">{t}</span>' for t,h in items) + '</nav>'
         schema = (schema or []) + [{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
-            {"@type":"ListItem","position":i+1,"name":t,"item":f"{SITE}/"+('' if h=='index.html' else h or path)} for i,(t,h) in enumerate(items)]}]
+            {"@type":"ListItem","position":i+1,"name":t,"item":f"{SITE}/"+clean(h or path)} for i,(t,h) in enumerate(items)]}]
     ld = ''.join(f'<script type="application/ld+json">{json.dumps(s)}</script>' for s in (schema or []))
     doc = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
@@ -313,11 +319,11 @@ pages.append(page('404.html','Page Not Found — SearchMetricly','The page you r
 open(os.path.join(ROOT,'favicon.svg'),'w').write(
  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0f1b3a"/><path d="M14 44 L26 30 L36 38 L50 18" stroke="#22c3aa" stroke-width="6" fill="none" stroke-linecap="round"/></svg>')
 open(os.path.join(ROOT,'robots.txt'),'w').write(
- f"User-agent: *\nAllow: /\nDisallow: /operations.html\nSitemap: {SITE}/sitemap.xml\n")
+ f"User-agent: *\nAllow: /\nDisallow: /operations\nDisallow: /operations.html\nSitemap: {SITE}/sitemap.xml\n")
 urls = [p for p in pages if p not in ('404.html','operations.html')]
 open(os.path.join(ROOT,'sitemap.xml'),'w').write(
  '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
- ''.join(f'<url><loc>{SITE}/{" " if False else ""}{"" if u=="index.html" else u}</loc></url>\n' for u in urls) + '</urlset>\n')
+ ''.join(f'<url><loc>{SITE}/{clean(u)}</loc></url>\n' for u in urls) + '</urlset>\n')
 open(os.path.join(ROOT,'_headers'),'w').write(
  "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n")
 print(f"Generated {len(pages)} pages for {SITE}")
