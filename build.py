@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """SearchMetricly static site generator. Run: python3 build.py [--site-url https://your-domain]
 Regenerates all HTML, sitemap.xml and robots.txt. No dependencies."""
-import argparse, json, os, html
+import argparse, json, os, html, re
 ROOT = os.path.dirname(os.path.abspath(__file__))
 p = argparse.ArgumentParser(); p.add_argument('--site-url', default='https://searchmetricly.example')
 SITE = p.parse_args().site_url.rstrip('/')
@@ -53,6 +53,16 @@ def page(path, title, desc, body, depth=0, schema=None, crumb=None, noindex=Fals
 <script src="{rel(depth,'assets/core.js')}"></script>
 <script src="{rel(depth,'assets/app.js')}"></script>
 </body></html>"""
+    # Internal links must use the final clean URL Cloudflare serves, not the
+    # .html form it 308-redirects: x.html -> x, dir/index.html -> dir/,
+    # index.html -> ./ (or ../ from a subdirectory).
+    def _clean_href(m):
+        target, frag = m.group(1), m.group(2) or ''
+        if target.endswith('/index.html'): target = target[:-len('index.html')]
+        elif target == 'index.html': target = './'
+        elif target.endswith('.html'): target = target[:-len('.html')]
+        return f'href="{target}{frag}"'
+    doc = re.sub(r'href="([^"#]+\.html)(#[^"]*)?"', _clean_href, doc)
     full = os.path.join(ROOT, path); os.makedirs(os.path.dirname(full), exist_ok=True)
     open(full,'w').write(doc); return path
 
@@ -296,6 +306,47 @@ ARTICLES = [
 <h2>A practical routine</h2>
 <p>Once a month, <a href="export-search-console-data.html">export your Queries and Pages data</a> for a consistent date range and run it through the free <a href="../seo-analyzer.html">Search Console Analyzer</a>. Note total clicks and impressions first, then average position, then the individual rows that moved most. If the average slipped but impressions and clicks grew, look for new queries entering at lower positions before assuming a ranking loss. If all three fell together for the same pages, that is a real problem worth investigating.</p>
 <p>Average position is a useful compass, not a scoreboard. Read it with the metrics around it, at the level of individual pages and queries, and it stops being confusing — and starts pointing at the work most likely to earn more clicks.</p>"""),
+ ('how-to-read-search-console-performance-report.html','How to Read the Search Console Performance Report',
+  'A practical walkthrough of the Google Search Console Performance report: clicks, impressions, CTR and average position, the Queries and Pages tabs, filters, and the mistakes that lead to wrong conclusions.',
+  """<p>The Performance report in Google Search Console is the closest thing most sites have to ground truth about Google Search: the queries and pages that actually earned impressions and clicks. It is also easy to misread. Four headline numbers, several tabs and a set of filters can produce very different stories depending on how you slice them. This guide walks through what each part means and how to read them together.</p>
+<h2>The four headline metrics</h2>
+<ul>
+<li><strong>Total clicks</strong> — how many times searchers clicked through to your site from Google Search results in the selected period. This is visits arriving, not people, and not sessions in your analytics tool; the two will rarely match exactly because they measure different things.</li>
+<li><strong>Total impressions</strong> — how many times a link to your site appeared in search results that a user saw. One search can generate more than one impression for your site if several of your pages appear, and an impression is counted when the result is actually viewable, not merely present somewhere on a long page.</li>
+<li><strong>Average CTR</strong> — clicks divided by impressions. It describes how often an appearance turned into a visit, and it is heavily influenced by position: results near the top naturally collect a larger share of clicks than results further down, whatever their titles say.</li>
+<li><strong>Average position</strong> — the impression-weighted average position of your topmost result in each search where you appeared. It is not a single ranking, and it can move in the opposite direction to traffic. Our explainer on <a href="average-position-search-console.html">average position in Search Console</a> covers why in detail.</li>
+</ul>
+<p>Read the four as a set. Impressions rising while clicks stay flat points at position or click appeal. Clicks and impressions falling together for the same pages points at lost visibility. Average position moving on its own, without the other three, proves almost nothing.</p>
+<h2>Choose the date range before you conclude anything</h2>
+<p>The default view is a recent window, and the most recent days can still be incomplete — Search Console data typically lags a couple of days, and the freshest rows may be revised. For judging change, compare like with like: the same number of days, ideally covering the same weekdays, and be careful around holidays, launches and news events that change what people search for. A 28-day comparison smooths weekday patterns; low-traffic sites often need three months before individual rows carry enough impressions to judge. When you <a href="export-search-console-data.html">export the data</a>, use the same range every time so month-to-month comparisons stay honest.</p>
+<h2>Queries tab vs Pages tab</h2>
+<p>The tabs underneath the chart break the same totals down in different ways, and each answers a different question:</p>
+<ul>
+<li><strong>Queries</strong> shows the searches that surfaced your site. Use it to learn the language searchers actually use, spot demand you rank for by accident, and find queries sitting just below the click-rich positions.</li>
+<li><strong>Pages</strong> shows which URLs earned the impressions and clicks. Use it for page-level decisions: which article is decaying, which landing page earns impressions it never converts into clicks.</li>
+<li><strong>Countries and Devices</strong> show where and on what your visibility sits. A position drop confined to mobile, or to one country, is a different problem from a sitewide drop, and the fix differs too.</li>
+<li><strong>Search appearance</strong> separates special result types where they apply, so rich-result impressions are not silently mixed into your reading of ordinary listings.</li>
+</ul>
+<p>One caveat applies to the Queries tab: Google anonymizes some queries — typically rare or potentially identifying ones — so the rows you can see do not always add up to the chart totals. The missing share is usually small for established sites but can be large for very small ones. Treat query-level data as a strong sample, not a complete ledger.</p>
+<h2>Filters: where the real reading happens</h2>
+<p>Property-wide averages hide more than they reveal. The filters at the top of the report — query, page, country, device, search type — let you isolate one slice at a time. A practical sequence:</p>
+<ol>
+<li>Filter to a single page you changed recently, and compare equal periods before and after the change.</li>
+<li>Separate branded from non-branded queries where you can, using a query filter that excludes your brand name. Brand searches behave differently and can mask what is happening to the rest.</li>
+<li>Check devices separately before concluding a redesign helped or hurt; mobile and desktop results can move independently.</li>
+<li>When totals move unexpectedly, walk the tabs in order — Queries, then Pages, then Countries and Devices — to find which slice actually moved, instead of guessing.</li>
+</ol>
+<h2>Common misreadings</h2>
+<ul>
+<li><strong>Treating average position as a rank.</strong> A sitewide average mixes every query, country and device. Judge position at query or page level, with impressions beside it.</li>
+<li><strong>Judging CTR without position.</strong> A low CTR at position 9 may be normal; the same CTR at position 2 suggests the title or the intent match needs work. Our guide to <a href="low-ctr-pages.html">spotting low-CTR pages</a> shows how to make that comparison fairly.</li>
+<li><strong>Reacting to tiny samples.</strong> A query with a handful of impressions can swing wildly on a single search. Look for rows with enough impressions to mean something before you act.</li>
+<li><strong>Comparing unequal periods.</strong> Fourteen days against twenty-eight, or a holiday week against an ordinary one, will manufacture trends that are not there.</li>
+<li><strong>Expecting the export to match the chart.</strong> Anonymized queries and the export row limit mean totals can differ. That is expected behavior, not missing data you can recover.</li>
+</ul>
+<h2>A simple monthly routine</h2>
+<p>Once a month, set a consistent date range, note total clicks and impressions first, then average CTR and position. Export the Queries and Pages tables and run them through the free <a href="../seo-analyzer.html">Search Console Analyzer</a> — it processes the file locally in your browser — to surface striking-distance queries and low-CTR pages without sorting spreadsheets by hand. Pick a small number of pages to improve, record what you changed and when, and judge the result over the next full period rather than day by day.</p>
+<p>Read this way — metrics together, like-for-like periods, one slice at a time — the Performance report stops being four confusing numbers and becomes what it really is: a record of real demand for your site, and the best available guide to where your next hour of SEO work will pay off.</p>"""),
 ]
 blog_cards = ''.join(f'<article class="card"><h3><a href="{h}">{t}</a></h3><p>{d}</p></article>' for h,t,d,_ in ARTICLES)
 pages.append(page('blog/index.html','SEO Blog — SearchMetricly',

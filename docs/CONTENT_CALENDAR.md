@@ -12,11 +12,11 @@ metadata → readability → publish → add to sitemap via build.py → share g
 | Striking Distance Keywords | Keyword Research | Published |
 | Low CTR Pages | On-Page SEO | Published |
 | Average Position in Search Console, Explained | Google Search Console | Published 2026-12-18 |
+| How to Read the Search Console Performance Report | Google Search Console | Pending publish — push attempted 2026-12-21, not landed |
 
 ## Next 12 (4 weeks × 3)
 | Wk | Title (working) | Category | Internal links |
 |---|---|---|---|
-|1|How to Read the Search Console Performance Report|GSC|Export guide|
 |1|Keyword Cannibalisation: Real Problem or Myth?|Keyword Research|Opportunities|
 |2|Title Tags That Earn the Click (Without Clickbait)|On-Page|Low CTR tool|
 |2|Internal Linking for Small Sites|Technical SEO|Content tool|
