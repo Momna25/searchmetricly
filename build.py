@@ -262,7 +262,7 @@ ARTICLES = [
 <h2>Queries vs Pages</h2><p>Queries exports power keyword analysis, feed them to the <a href="../striking-distance-analyzer.html">Striking Distance Analyzer</a> and <a href="../keyword-opportunities.html">Keyword Opportunity Finder</a>. Pages exports suit page-level review in the <a href="../low-ctr-analyzer.html">Low CTR Analyzer</a>.</p>
 <h2>Caveats worth knowing</h2><p>Search Console anonymises some queries, so exported totals can be lower than the chart totals. Average position is an impression-weighted average across results, not a single rank. Treat exports as directional evidence, and compare like-for-like periods.</p>
 <p>Ready? Run your file through the free <a href="../seo-analyzer.html">Search Console Analyzer</a>, it never leaves your browser.</p>"""),
- ('striking-distance-keywords.html','Striking Distance Keywords: Find Page-One Opportunities in Your Own Data',
+ ('striking-distance-keywords.html','Striking Distance Keywords: Page-One Opportunities',
   'What striking-distance keywords are, how to find them in a Search Console export, and how to prioritize the pages most likely to win clicks.',
   """<p>A striking-distance keyword already ranks close to where clicks concentrate, commonly positions 4 to 20, and already earns impressions. Improving the matching page is usually faster than creating new content for a query you don't rank for at all.</p>
 <h2>How to find them</h2><p>Export your Queries table (see <a href="export-search-console-data.html">our export guide</a>) and run it through the <a href="../striking-distance-analyzer.html">Striking Distance Analyzer</a>. We require at least 50 impressions so you are not chasing noise, and rank results by estimated potential clicks from a three-position gain.</p>
@@ -272,7 +272,7 @@ ARTICLES = [
 <li><strong>Add internal links</strong> from relevant pages with descriptive anchor text.</li>
 <li><strong>Measure over a full period</strong> before judging, position and CTR move around daily.</li></ul>
 <p>Estimates are prioritisation aids, not promises. The win is focusing effort where your own data shows demand already exists.</p>"""),
- ('low-ctr-pages.html','Low CTR Pages: How to Spot Impressions That Aren\'t Becoming Clicks',
+ ('low-ctr-pages.html','Low CTR Pages: Impressions That Are Not Clicks',
   'Use Search Console data to find pages whose click-through rate lags their position, then improve titles and meta descriptions without clickbait.',
   """<p>A page can rank respectably and still underperform if its title and meta description don't match what searchers want. The signal is in your own data: plenty of impressions, a position where clicks are available, and a CTR well below peers at that position.</p>
 <h2>Finding them</h2><p>Export the Pages (or Queries) table and run the <a href="../low-ctr-analyzer.html">Low CTR Analyzer</a>. We flag rows with 200+ impressions whose CTR is more than half a percentage point below a transparent position baseline, ranked by estimated missed clicks.</p>
