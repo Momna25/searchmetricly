@@ -1,6 +1,6 @@
 # Content strategy & editorial calendar
 Audience: US/UK/CA/AU + global English-speaking site owners, bloggers, freelancers, agencies.
-Cadence: up to 3 articles/week, human-reviewed. Quality over quota — never mass-produce.
+Cadence: up to 3 articles/week, human-reviewed. Quality over quota, never mass-produce.
 Workflow per article: intent research → primary/secondary keywords → competitor gap check →
 outline → original draft → fact check → examples → internal links (≥2 tools/articles) →
 metadata → readability → publish → add to sitemap via build.py → share genuinely.
@@ -12,12 +12,12 @@ metadata → readability → publish → add to sitemap via build.py → share g
 | Striking Distance Keywords | Keyword Research | Published |
 | Low CTR Pages | On-Page SEO | Published |
 | Average Position in Search Console, Explained | Google Search Console | Published 2026-12-18 |
-| How to Read the Search Console Performance Report | Google Search Console | Pending publish — push attempted 2026-12-21, not landed |
+| How to Read the Search Console Performance Report | Google Search Console | Published 2026-12-21 |
+| Keyword Cannibalization: Real Problem or Myth? | Keyword Research | Pending publish, push attempted 2026-12-23, not landed |
 
 ## Next 12 (4 weeks × 3)
 | Wk | Title (working) | Category | Internal links |
 |---|---|---|---|
-|1|Keyword Cannibalisation: Real Problem or Myth?|Keyword Research|Opportunities|
 |2|Title Tags That Earn the Click (Without Clickbait)|On-Page|Low CTR tool|
 |2|Internal Linking for Small Sites|Technical SEO|Content tool|
 |2|SEO Reporting Template: What Clients Actually Want|SEO Reporting|Analyzer|

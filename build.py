@@ -73,7 +73,7 @@ APP = {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Sea
  "description":"Free local-first analysis of Google Search Console CSV exports: striking-distance keywords, low-CTR pages and keyword opportunities."}
 TOOLS = [
  ('seo-analyzer.html','Search Console CSV Analyzer','Free Google Search Console data analyzer: upload your Performance CSV export to find SEO quick wins, clicks, impressions, CTR and weighted average position, analyzed locally in your browser.','analyzer'),
- ('striking-distance-analyzer.html','Striking Distance Keyword Finder','Free striking distance keyword finder: find page-two keywords ranking in positions 4–20 with real impressions, ranked by estimated extra clicks. No sign-up, nothing uploaded.','striking'),
+ ('striking-distance-analyzer.html','Striking Distance Keyword Finder','Free striking distance keyword finder: find page-two keywords ranking in positions 4 to 20 with real impressions, ranked by estimated extra clicks. No sign-up, nothing uploaded.','striking'),
  ('low-ctr-analyzer.html','Low CTR Finder for Search Console','Free low CTR finder: spot high-impression, low-click pages and zero-click queries in your Search Console export, ranked by estimated missed clicks.','lowctr'),
  ('keyword-opportunities.html','Keyword Opportunity Finder','Do keyword research with Google Search Console: score every query by demand, position headroom and CTR headroom to find your best SEO opportunities. No invented search volumes.','opportunities'),
 ]
@@ -128,7 +128,7 @@ for path,title,desc,tool in TOOLS:
      'striking':"""<section class="prose"><h2>What “striking distance” means here</h2><p>Average position between 4 and 20 with at least 50 impressions in your export period. These queries already earn visibility; small ranking gains can produce outsized click gains. Potential clicks estimates a three-position improvement using our disclosed CTR baseline, a prioritisation aid, not a forecast or guarantee.</p>
 <p>Pair this with the <a href="content-optimization.html">Content Optimization Assistant</a> before rewriting the matching page.</p></section>""",
      'lowctr':"""<section class="prose"><h2>How low CTR is judged</h2><p>We compare each row's CTR with a transparent internal baseline for its average position (for example ~8% at position 4, ~2.5% at position 10). Rows at least 0.5 percentage points below baseline with 200+ impressions are flagged and ranked by estimated missed clicks. The baseline is a heuristic, real CTR varies by intent, SERP features and brand. Improving a title or meta description may help; it never guarantees a CTR increase.</p></section>""",
-     'opportunities':"""<section class="prose"><h2>How the score works</h2><p>Each query scores out of 100: demand (40 points, log-scaled impressions so one huge query can't dominate), position headroom (35 points, highest in positions 4–10) and CTR headroom versus our baseline (25 points). We do not provide live keyword search volumes, because no legitimate volume source is connected, impressions from your own site are the demand signal.</p></section>""",
+     'opportunities':"""<section class="prose"><h2>How the score works</h2><p>Each query scores out of 100: demand (40 points, log-scaled impressions so one huge query can't dominate), position headroom (35 points, highest in positions 4 to 10) and CTR headroom versus our baseline (25 points). We do not provide live keyword search volumes, because no legitimate volume source is connected, impressions from your own site are the demand signal.</p></section>""",
     }[tool]
     pages.append(page(path, f'{title}, Free | SearchMetricly', desc,
       f'<h1>{title}</h1><p class="lede">{desc}</p>' + tool_section(tool,'Run the analysis') + extra +
@@ -181,7 +181,7 @@ FAQS = [
  ("Where does my uploaded CSV go?","Nowhere. It is parsed by JavaScript in your browser and discarded when you close the tab. There is no analysis server."),
  ("Which Search Console export should I use?","Queries for keyword tools, Pages for page-level and low-CTR review. Use 28 days or more for stable data."),
  ("Do you provide keyword search volumes?","No. We have no legitimate volume source connected, so we use your own impressions as the demand signal rather than inventing volumes."),
- ("What is a striking-distance keyword?","Here: average position 4–20 with at least 50 impressions, visible already, close enough that improvement can win meaningful clicks."),
+ ("What is a striking-distance keyword?","Here: average position 4 to 20 with at least 50 impressions, visible already, close enough that improvement can win meaningful clicks."),
  ("Will fixing low CTR guarantee more clicks?","No. CTR depends on intent, SERP features and brand. Our baseline only helps you prioritize which titles and descriptions to review."),
  ("Can I export results?","Yes, every tool offers a CSV export of its full result table."),
 ]
@@ -347,6 +347,42 @@ ARTICLES = [
 <h2>A simple monthly routine</h2>
 <p>Once a month, set a consistent date range, note total clicks and impressions first, then average CTR and position. Export the Queries and Pages tables and run them through the free <a href="../seo-analyzer.html">Search Console Analyzer</a>, it processes the file locally in your browser, to surface striking-distance queries and low-CTR pages without sorting spreadsheets by hand. Pick a small number of pages to improve, record what you changed and when, and judge the result over the next full period rather than day by day.</p>
 <p>Read this way, metrics together, like-for-like periods, one slice at a time, the Performance report stops being four confusing numbers and becomes what it really is: a record of real demand for your site, and the best available guide to where your next hour of SEO work will pay off.</p>"""),
+ ('keyword-cannibalization.html','Keyword Cannibalization: Real Problem or Myth?',
+  'Keyword cannibalization explained with your own Search Console data: when two pages competing for one query is a real problem, when it is normal, and how to fix it without deleting good content.',
+  """<p>Keyword cannibalization is one of the most repeated warnings in SEO, and one of the most over-diagnosed. The claim is simple: two or more of your pages target the same query, Google cannot decide which one to rank, and both end up weaker than one strong page would be. Sometimes that is exactly what is happening. Often, though, what looks like cannibalization in a tool is just a healthy site appearing for a query with more than one relevant page. The difference matters, because the usual fix, merging or deleting pages, is destructive when the diagnosis is wrong.</p>
+<h2>What cannibalization actually is</h2>
+<p>Cannibalization (spelled cannibalisation in British English) happens when multiple pages on your site match the same search intent for the same query, and Google keeps swapping which one it shows. Neither page builds a stable position, clicks get split between them, and internal links and anchor text point in two directions at once. The key phrase is same intent. A product page and a how-to guide can both appear for a broad query without competing, because they answer different needs behind that query. Two near-identical guides answering the same question in the same way are a different story.</p>
+<p>It is also worth saying what cannibalization is not. It is not a penalty, and Google does not punish a site for having two pages about a topic. It is a relevance and clarity problem: when your own pages send mixed signals about which URL best answers a query, the result is usually a weaker, less stable ranking than one clear page would earn.</p>
+<h2>Signs it is a real problem</h2>
+<ul>
+<li><strong>The ranking URL keeps flipping.</strong> In Search Console, filter to one query and look at the Pages tab over a few months. If two URLs trade places repeatedly and neither holds a strong position, that is the classic symptom.</li>
+<li><strong>Both pages sit in mediocre positions.</strong> Two pages hovering around positions 8 to 20 for the same query, with decent impressions, often means the signals are split. One consolidated page might sit higher, although that is never guaranteed.</li>
+<li><strong>The pages genuinely overlap.</strong> Same intent, similar headings, similar content, written at different times for the same keyword. This happens a lot on blogs that publish a new post instead of updating the old one.</li>
+<li><strong>Clicks are split with no clear winner.</strong> If one page takes almost all the clicks, Google has already chosen, and there is little to fix.</li>
+</ul>
+<h2>Signs it is not a problem</h2>
+<ul>
+<li><strong>Different intents.</strong> A category page, a comparison article and a support page can all rank for related queries. Searchers want different things, and Google showing more than one of your results can mean more total clicks, not fewer.</li>
+<li><strong>One page clearly dominates.</strong> A second page picking up a handful of impressions at position 30 is background noise, not competition.</li>
+<li><strong>Branded and navigational queries.</strong> Your homepage, pricing page and contact page may all appear for your brand name. That is normal and usually helpful.</li>
+<li><strong>Location or product variants.</strong> Pages for different cities, sizes or models may share query wording while serving different searchers. Check the intent before merging anything.</li>
+</ul>
+<h2>How to check with your own data</h2>
+<p>You do not need an expensive tool to investigate. Start in the Performance report: filter by a query you suspect, then open the Pages tab to see which URLs earned impressions for it. Our guide on <a href="how-to-read-search-console-performance-report.html">reading the Performance report</a> walks through the filters. For a wider sweep, <a href="export-search-console-data.html">export your Queries and Pages data</a> for a consistent date range, 28 days or three months for smaller sites, and look for queries where more than one page earns meaningful impressions.</p>
+<p>Judge by impressions and clicks, not by whether a keyword appears in two title tags. Plenty of healthy pages share words in their titles. What matters is whether Google is actually alternating between them for the same searches, and whether either page is performing as well as the topic deserves. While you have the export open, run it through the free <a href="../keyword-opportunities.html">Keyword Opportunity Finder</a> to see which of the competing queries are worth fighting for at all, based on your own impressions and position headroom.</p>
+<h2>How to fix real cannibalization</h2>
+<ol>
+<li><strong>Pick the winner on evidence.</strong> Usually the page with more clicks, better position history, stronger internal links or the better match for the intent. Sometimes the newer, better-written page should win and the older one should redirect to it.</li>
+<li><strong>Merge the useful parts.</strong> Move any sections, examples or answers from the losing page into the winner, so the combined page is genuinely the best answer you have on the topic. Do not just paste both articles together; edit it into one coherent page.</li>
+<li><strong>Redirect the loser.</strong> A permanent redirect from the removed URL to the winner passes visitors and most ranking signals to the right place. Never leave the old URL returning a 404 if it earned traffic or links.</li>
+<li><strong>Fix internal links.</strong> Point links that went to the losing page at the winner, with anchor text that matches the query intent. Internal links are one of the clearest signals you control about which page matters for a topic.</li>
+<li><strong>Or differentiate instead of merging.</strong> If both pages deserve to exist, sharpen the split: one targets the beginner question, the other the advanced or commercial one, with titles, headings and introductions that make the difference obvious to readers and to Google.</li>
+</ol>
+<h2>What not to do</h2>
+<p>Do not delete pages just because a tool flagged a shared keyword. Do not add canonical tags pointing one good page at another unrelated page and hope for the best; canonicals are hints, and misused ones create new confusion. And do not rewrite titles across the whole site to force one keyword per page. Real sites cover topics from several angles, and forcing artificial uniqueness can make pages worse for readers.</p>
+<p>Also give any fix time. After a merge and redirect, compare equal periods in Search Console before judging, and expect some movement while Google reprocesses the change. Queries sitting just below the click-rich positions after a merge are good candidates for the approach in our <a href="striking-distance-keywords.html">striking-distance keywords guide</a>.</p>
+<h2>The bottom line</h2>
+<p>Keyword cannibalization is real, but it is narrower than the warnings suggest. It is a problem when two pages chase the same intent, Google keeps swapping them, and neither performs. It is a myth when it is used to describe any site with more than one page on a topic. Let your own Search Console data make the call: check which URLs actually earn impressions for the query, merge only where the overlap is genuine, and keep the pages that serve different searchers. You can review your export free with the <a href="../seo-analyzer.html">Search Console Analyzer</a>, which runs locally in your browser, so your data never leaves your device.</p>"""),
 ]
 blog_cards = ''.join(f'<article class="card"><h3><a href="{h}">{t}</a></h3><p>{d}</p></article>' for h,t,d,_ in ARTICLES)
 pages.append(page('blog/index.html','SEO Blog, SearchMetricly',
